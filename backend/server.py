@@ -34,7 +34,6 @@ sio = socketio.AsyncServer(async_mode='asgi', cors_allowed_origins='*')
 
 # Create the main app without a prefix
 app = FastAPI()
-socket_app = socketio.ASGIApp(sio, app)
 
 # Create a router with the /api prefix
 api_router = APIRouter(prefix="/api")
