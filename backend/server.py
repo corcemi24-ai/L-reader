@@ -633,5 +633,5 @@ logger = logging.getLogger(__name__)
 async def shutdown_db_client():
     client.close()
 
-# Mount socket.io
-app.mount("/", socket_app)
+# Create socket app (this will be the main ASGI app)
+app = socketio.ASGIApp(sio, app)
